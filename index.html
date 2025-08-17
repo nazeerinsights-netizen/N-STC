@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | National Student Talent Challenge</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      margin: 0;
+      color: #222;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .step {
+      text-align: center;
+      flex: 1;
+    }
+
+    .step-number {
+      background: #ddd;
+      color: #333;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      margin: 0 auto 5px;
+      line-height: 30px;
+    }
+
+    .step.active .step-number {
+      background: #007bff;
+      color: #fff;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    .payment-info {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+    }
+
+    .payment-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 10px;
+    }
+
+    .payment-total {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .success-card {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .success-icon {
+      font-size: 48px;
+      color: green;
+      margin-bottom: 15px;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #007bff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="registrationContainer">
+    <header>
+      <h1>National Student Talent Challenge</h1>
+      <p class="subtitle">Register now to showcase your talents and win exciting prizes</p>
+    </header>
+
+    <div class="steps">
+      <div class="step active" id="step1">
+        <div class="step-number">1</div>
+        <div class="step-text">Details</div>
+      </div>
+      <div class="step" id="step2">
+        <div class="step-number">2</div>
+        <div class="step-text">Payment</div>
+      </div>
+      <div class="step" id="step3">
+        <div class="step-number">3</div>
+        <div class="step-text">Complete</div>
+      </div>
+    </div>
+
+    <!-- Form Section 1 -->
+    <div class="form-section active" id="formSection1">
+      <h2>Student Information</h2>
+      <form id="regForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" required>
+        </div>
+        <div class="form-group">
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" name="mobile" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="school">School/College</label>
+          <input type="text" id="school" name="school" required>
+        </div>
+        <div class="form-group">
+          <label for="className">Class/Grade</label>
+          <select id="className" name="className" required>
+            <option value="">Select</option>
+            <option value="Class 1">Class 1</option>
+            <option value="Class 2">Class 2</option>
+            <option value="Class 3">Class 3</option>
+            <option value="Class 4">Class 4</option>
+            <option value="Class 5">Class 5</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11">Class 11</option>
+            <option value="Class 12">Class 12</option>
+            <option value="College">College</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Continue to Payment</button>
+      </form>
+    </div>
+
+    <!-- Payment Section -->
+    <div class="form-section" id="formSection2" style="display:none;">
+      <h2>Payment Details</h2>
+      <p>Complete your registration with a secure payment of ₹99</p>
+
+      <div class="payment-info">
+        <h3>Registration Summary</h3>
+        <div class="payment-summary">
+          <div>Name:</div><div id="summaryName"></div>
+          <div>Mobile:</div><div id="summaryMobile"></div>
+          <div>Email:</div><div id="summaryEmail"></div>
+          <div>School:</div><div id="summarySchool"></div>
+          <div>Class:</div><div id="summaryClass"></div>
+          <div class="payment-total">Total:</div><div class="payment-total">₹99</div>
+        </div>
+      </div>
+
+      <button class="btn btn-outline" id="backToDetailsBtn">Back</button>
+      <button class="btn btn-primary" id="payNowBtn">Pay Now</button>
+    </div>
+  </div>
+
+  <!-- Success Section -->
+  <div class="container" id="successContainer" style="display: none;">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h1>Registration Successful!</h1>
+      <p>Thank you for registering. Your payment of ₹99 is processed.</p>
+      <a href="#" class="home-link" id="homeLink">Return Home</a>
+    </div>
+  </div>
+
+  <script>
+    let formData = {};
+    const form = document.getElementById('regForm');
+    const formSection1 = document.getElementById('formSection1');
+    const formSection2 = document.getElementById('formSection2');
+    const payNowBtn = document.getElementById('payNowBtn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formData = {
+        fullName: document.getElementById('fullName').value,
+        mobile: document.getElementById('mobile').value,
+        email: document.getElementById('email').value,
+        school: document.getElementById('school').value,
+        className: document.getElementById('className').value
+      };
+      document.getElementById('summaryName').textContent = formData.fullName;
+      document.getElementById('summaryMobile').textContent = formData.mobile;
+      document.getElementById('summaryEmail').textContent = formData.email;
+      document.getElementById('summarySchool').textContent = formData.school;
+      document.getElementById('summaryClass').textContent = formData.className;
+
+      formSection1.style.display = "none";
+      formSection2.style.display = "block";
+    });
+
+    document.getElementById('backToDetailsBtn').addEventListener('click', () => {
+      formSection2.style.display = "none";
+      formSection1.style.display = "block";
+    });
+
+    payNowBtn.addEventListener('click', async () => {
+      const orderRes = await fetch("/create-order", { method: "POST" });
+      const order = await orderRes.json();
+
+      const options = {
+        key: "rzp_test_R66Hhh3mtdEbjW", // your Razorpay test key
+        amount: order.amount,
+        currency: order.currency,
+        order_id: order.id,
+        name: "NSTC",
+        description: "Registration Fee",
+        prefill: {
+          name: formData.fullName,
+          email: formData.email,
+          contact: formData.mobile
+        },
+        handler: function (response) {
+          document.getElementById('registrationContainer').style.display = 'none';
+          document.getElementById('successContainer').style.display = 'block';
+        }
+      };
+      const rzp1 = new Razorpay(options);
+      rzp1.open();
+    });
+  </script>
+</body>
+</html>
